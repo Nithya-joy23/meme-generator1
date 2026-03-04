@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MoodMeme — Find Your Meme Mood</title>
+    <meta name="description" content="AI-powered mood detection and meme generator." />
+    <link rel="stylesheet" href="src/index.css" />
+</head>
+
+<body>
+
+    <!-- Landing Page -->
+    <div id="page-landing" class="page active">
+        <div class="landing-bg">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+        </div>
+        <nav class="navbar">
+            <div class="logo">🎭 MoodMeme</div>
+            <div class="nav-tag">Premium Edition</div>
+        </nav>
+        <main class="landing-hero">
+            <div class="pill-badge">✨ New: AI-Powered Vibes</div>
+            <h1 class="hero-title">
+                Discover Your<br />
+                <span class="gradient-text">Meme Soul</span>
+            </h1>
+            <p class="hero-sub">Answer 5 high-vibe questions to unlock your personalized meme card. Fast, free, and
+                aesthetic.</p>
+            <button class="btn-primary" onclick="startQuiz()">
+                <span>Start the Ritual</span>
+            </button>
+        </main>
+    </div>
+
+    <!-- Quiz Page -->
+    <div id="page-quiz" class="page">
+        <div class="quiz-bg">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+        </div>
+        <nav class="navbar">
+            <button class="btn-back" onclick="goHome()">← Abort</button>
+            <div class="logo">🎭 MoodMeme</div>
+            <div class="nav-tag" id="quiz-counter">Q1 of 5</div>
+        </nav>
+        <div class="quiz-container">
+            <div class="progress-bar-wrap">
+                <div class="progress-bar" id="quiz-progress"></div>
+            </div>
+            <div class="question-card" id="question-card">
+                <div class="q-number" id="q-number">Question 1</div>
+                <h2 class="q-text" id="q-text"></h2>
+                <div class="options-grid" id="options-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transition Page -->
+    <div id="page-detecting" class="page">
+        <div class="detecting-center"
+            style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh; text-align:center;">
+            <div class="detecting-spinner"
+                style="width:100px; height:100px; border:4px solid rgba(255,255,255,0.1); border-top-color:var(--purple); border-radius:50%; animation:spin 1s linear infinite;">
+            </div>
+            <h2 style="margin-top:2rem; font-size:2rem; font-family:var(--font-head);">Calculating Vibes...</h2>
+        </div>
+    </div>
+
+    <!-- Result Page -->
+    <div id="page-result" class="page">
+        <nav class="navbar">
+            <button class="btn-back" onclick="goHome()">← Home</button>
+            <div class="logo">🎭 MoodMeme</div>
+            <button class="btn-regen" id="btn-regen" onclick="regenMeme()">🔄 Remix</button>
+        </nav>
+        <div class="result-container" style="display:flex; flex-direction:column; align-items:center; padding:2rem;">
+            <div id="mood-result-badge" class="pill-badge" style="margin-bottom:1rem;"></div>
+            <h2 id="result-title" style="margin-bottom:2rem; font-family:var(--font-head); text-align:center;"></h2>
+
+            <div class="meme-preview-wrap">
+                <div class="meme-preview" id="meme-preview">
+                    <div class="meme-top-text" id="meme-top-text"></div>
+                    <div id="meme-image-zone"
+                        style="flex:1; display:flex; align-items:center; justify-content:center; font-size:8rem;"></div>
+                    <div class="meme-bottom-text" id="meme-bottom-text"></div>
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="goToCard()" style="margin-top:2rem;">
+                <span>Format & Export</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Card Page -->
+    <div id="page-card" class="page">
+        <nav class="navbar">
+            <button class="btn-back" onclick="showPage('page-result')">← Edit</button>
+            <div class="logo">🎭 MoodMeme</div>
+        </nav>
+        <div class="card-container" style="display:flex; flex-direction:column; align-items:center; padding:2rem;">
+            <div class="format-grid"
+                style="display:flex; gap:1rem; margin-bottom:2rem; flex-wrap:wrap; justify-content:center;">
+                <button class="btn-regen" onclick="selectFormat('story')">📱 Story</button>
+                <button class="btn-regen" onclick="selectFormat('square')">⬜ Square</button>
+                <button class="btn-regen" onclick="selectFormat('twitter')">🐦 Banner</button>
+                <button class="btn-regen" onclick="selectFormat('whatsapp')">💬 Sticker</button>
+            </div>
+
+            <div class="card-preview-frame"
+                style="background:rgba(255,255,255,0.05); padding:1rem; border-radius:32px; margin-bottom:2rem;">
+                <canvas id="card-canvas"></canvas>
+            </div>
+
+            <div class="card-actions" style="display:flex; gap:1rem;">
+                <button class="btn-primary" id="btn-download" onclick="downloadCard()">Download</button>
+                <button class="btn-back" onclick="goHome()">New Game</button>
+            </div>
+        </div>
+        <canvas id="export-canvas" style="display:none"></canvas>
+    </div>
+
+    <style>
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <script type="module" src="src/app.js"></script>
+</body>
+
+</html>

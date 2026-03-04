@@ -1,0 +1,17 @@
+{
+    "name": "moodmeme-server",
+    "version": "1.0.0",
+    "type": "module",
+    "main": "app.js",
+    "scripts": {
+        "start": "node app.js"
+    },
+    "dependencies": {
+        "express": "^4.19.2",
+        "cors": "^2.8.5",
+        "dotenv": "^16.4.5",
+        "@anthropic-ai/sdk": "^0.20.9",
+        "openai": "^4.29.2",
+        "axios": "^1.6.8"
+    }
+}

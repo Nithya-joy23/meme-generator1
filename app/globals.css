@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mood-happy-start: #FFD700;
+  --color-mood-happy-end: #FF6B35;
+
+  --color-mood-stressed-start: #6C3483;
+  --color-mood-stressed-end: #C0392B;
+
+  --color-mood-bored-start: #87CEEB;
+  --color-mood-bored-end: #4682B4;
+
+  --color-mood-sad-start: #B0C4DE;
+  --color-mood-sad-end: #6495ED;
+
+  --color-mood-sarcastic-start: #2C2C2C;
+  --color-mood-sarcastic-end: #FFD700;
+
+  --color-mood-romantic-start: #FF69B4;
+  --color-mood-romantic-end: #C71585;
+
+  --color-bg-base: #0A0A0F;
+  --color-surface: #13131A;
+  --color-accent: #7C3AED;
+
+  --font-heading: var(--font-space-grotesk);
+}
+
+:root {
+  --background: #0A0A0F;
+  --foreground: #F8F8F8;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  min-height: 100vh;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.glass-card {
+  background: rgba(19, 19, 26, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gradient-text {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Custom transitions */
+.ease-spring {
+  transition-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
