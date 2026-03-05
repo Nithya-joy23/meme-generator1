@@ -3,9 +3,12 @@ import OpenAI from 'openai';
 import { env } from '../config/env.js';
 
 export class ImageService {
-    static openai = new OpenAI({
-        apiKey: env.OPENAI_API_KEY,
-    });
+    static get openai() {
+        if (!this._openai) {
+            this._openai = new OpenAI({ apiKey: env.OPENAI_API_KEY || 'placeholder' });
+        }
+        return this._openai;
+    }
 
     static async generateMemeImage(mood) {
         const prompt = `
